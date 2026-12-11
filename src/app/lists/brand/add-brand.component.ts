@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import { formBase } from 'src/app/data/class';
 import { error, loading, success } from 'src/app/data/data';
 import { brandCreateFormate } from '../data/data';
-import { FormBuilder } from '@angular/forms';
+import { FormBuilder, Validators } from '@angular/forms';
 import { DialogRef } from '@angular/cdk/dialog';
 import { BrandService } from '../services/brand.service';
 
@@ -24,15 +24,20 @@ export class AddBrandComponent extends formBase{
   }
 
   data = {
-    title: [''],
+    title: ['', [Validators.required, Validators.pattern(/\S/)]],
   }
 
   details = this.fb.group(this.data);
 
   onSubmit(){
-    console.log("1");
+    if (this.details.invalid) {
+      this.trueError('Please enter a brand name');
+      return;
+    }
+
     this.trueLoading();
-    this.bs.add(this.details.value)
+    const title = (this.details.value.title || '').trim();
+    this.bs.add({ ...this.details.value, title })
       .subscribe((res)=>{
         console.log(res);
         this.trueSuccess('Added Successfully');
@@ -41,7 +46,7 @@ export class AddBrandComponent extends formBase{
           this.dialogRef.close();
         }.bind(this), 2000)
       },(err)=>{
-        this.trueError(err.error.message);
+        this.trueError(err?.error?.message || 'Something went wrong, please try again');
         console.log(err);
       }, ()=>{
         this.details =  this.fb.group(this.data);
