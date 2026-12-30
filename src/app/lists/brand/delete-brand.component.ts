@@ -16,13 +16,12 @@ export class DeleteBrandComponent extends formBase {
     private bs: BrandService,
     @Inject(DIALOG_DATA) public data: any
   ){
-    super('Delete Category')
+    super('Delete Brand')
     this.message = '';
   }
 
   onDelete(){
     this.trueLoading();
-    console.log(this.data.id)
     this.bs.delete(this.data.id)
       .subscribe((res)=>{
         this.bs.pushList();
@@ -31,7 +30,7 @@ export class DeleteBrandComponent extends formBase {
           this.dialogRef.close();
         }.bind(this), 2000)
       },(err)=>{
-        this.trueError(err.error.message);
+        this.trueError(err?.error?.message || 'Could not delete. Please try again.');
         console.log(err);
       }, ()=>{
 

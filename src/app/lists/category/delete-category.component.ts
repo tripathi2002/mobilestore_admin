@@ -25,7 +25,6 @@ export class DeleteCategoryComponent extends formBase {
 
   onDelete(){
     this.trueLoading();
-    console.log(this.data.id)
     this.cs.delete(this.data.id)
       .subscribe((res)=>{
         this.cs.pushList();
@@ -34,7 +33,7 @@ export class DeleteCategoryComponent extends formBase {
           this.dialogRef.close();
         }.bind(this), 2000)
       },(err)=>{
-        this.trueError(err.error.message);
+        this.trueError(err?.error?.message || 'Could not delete. Please try again.');
         console.log(err);
       }, ()=>{
 
